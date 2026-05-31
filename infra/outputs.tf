@@ -1,0 +1,23 @@
+output "network_name" {
+  value = module.network.network_name
+}
+
+output "minio_api_url" {
+  value = module.minio_server.minio_api_url
+}
+
+output "minio_console_url" {
+  value = module.minio_server.minio_console_url
+}
+
+output "datalake_bucket_name" {
+  value = module.datalake_buckets.bucket_name
+}
+
+output "postgres_host" {
+  value = module.postgres.postgres_host
+}
+
+output "postgres_port" {
+  value = module.postgres.postgres_port
+}
