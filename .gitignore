@@ -8,7 +8,7 @@ __pycache__/
 
 data
 
-terraform/terraform.tfvars
-terraform/.terraform
-terraform/terraform.tfstate
-terraform/.terraform.lock.hcl
+infra/terraform.tfvars
+infra/.terraform
+infra/terraform.tfstate
+infra/terraform.tfstate.backup
