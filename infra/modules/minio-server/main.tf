@@ -12,6 +12,7 @@ resource "docker_container" "minio_container" {
   image = docker_image.minio_image.image_id
 
   network_mode = "bridge"
+  
   networks_advanced {
     name = var.network_name
   }

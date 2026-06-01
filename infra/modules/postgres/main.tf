@@ -11,6 +11,7 @@ resource "docker_container" "postgres_container" {
   image = docker_image.postgres_image.image_id
 
   network_mode = "bridge"
+  
   networks_advanced {
     name = var.network_name
   }

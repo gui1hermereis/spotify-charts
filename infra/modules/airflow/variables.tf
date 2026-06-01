@@ -1,8 +1,8 @@
-variable "project_name"{
+variable "project_name" {
   type = string
 }
 
-variable "environment"{
+variable "environment" {
   type = string
 }
 
@@ -10,7 +10,11 @@ variable "network_name" {
   type = string
 }
 
-variable "postgres_user"{
+variable "dags_path" {
+  type = string
+}
+
+variable "postgres_user" {
   type = string
   sensitive = true
 }
@@ -38,4 +42,14 @@ variable "airflow_user" {
 
 variable "airflow_password" {
   type = string
+  sensitive = true
+}
+
+variable "airflow_email" {
+  type = string
+}
+
+variable "airflow_fernet_key" {
+  type = string
+  sensitive = true
 }

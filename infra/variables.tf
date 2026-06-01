@@ -34,7 +34,6 @@ variable "datalake_bucket_name" {
 variable "postgres_user" {
   type = string
   description = "Usuário do Postgres"
-  sensitive = true
 }
 
 variable "postgres_password" {
@@ -56,4 +55,16 @@ variable "airflow_user" {
 variable "airflow_password" {
   type = string
   description = "Senha do airflow"
+  sensitive = true
+}
+
+variable "airflow_email" {
+  type = string
+  description = "Email do airflow"
+}
+
+variable "airflow_fernet_key" {
+  type = string
+  description = "Fernet key do airflow"
+  sensitive = true
 }

@@ -1,4 +1,4 @@
-module "network"{
+module "network" {
   source = "./modules/network"
 
   project_name = var.project_name
@@ -14,10 +14,6 @@ module "minio_server" {
 
   minio_root_user = var.minio_root_user
   minio_root_password = var.minio_root_password
-
-  depends_on = [
-    module.network
-  ]
 }
 
 module "datalake_buckets" {
@@ -39,10 +35,6 @@ module "postgres" {
   postgres_user = var.postgres_user
   postgres_password = var.postgres_password
   postgres_db = var.postgres_db
-
-  depends_on = [
-    module.network
-  ]
 }
 
 module "airflow" {
@@ -52,13 +44,24 @@ module "airflow" {
   environment = var.environment
   network_name = module.network.network_name
 
+  dags_path = abspath("${path.root}/../dags")
+
   postgres_user = var.postgres_user
   postgres_password = var.postgres_password
   postgres_db = var.postgres_db
   postgres_host = module.postgres.postgres_host
   postgres_port = module.postgres.postgres_port
 
-  depends_on = [
-    module.postgres
-  ]
+  airflow_user = var.airflow_user
+  airflow_password = var.airflow_password
+  airflow_email = var.airflow_email
+  airflow_fernet_key = var.airflow_fernet_key
+}
+
+module "spark" {
+  source = "./modules/spark"
+
+  project_name = var.project_name
+  environment = var.environment
+  network_name = module.network.network_name
 }
