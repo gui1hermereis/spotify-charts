@@ -4,11 +4,11 @@ from airflow import DAG
 from airflow.operators.empty import EmptyOperator
 
 with DAG(
-    dag_id="spotify_charts_pipeline",
+    dag_id="charts_songs_pipeline",
     start_date=datetime(2026, 1, 1),
     schedule=None,
     catchup=False,
-    tags=["spotify", "data-pipeline"],
+    tags={"charts", "data-pipeline"},
 ) as dag:
 
     start = EmptyOperator(task_id="start")

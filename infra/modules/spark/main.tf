@@ -13,16 +13,21 @@ resource "docker_container" "spark_master" {
     name = var.network_name
   }
 
+  volumes {
+    host_path = var.jobs_path
+    container_path = "/opt/spark/jobs"
+  }
+
   command = [
-        "/opt/spark/bin/spark-class",
-        "org.apache.spark.deploy.master.Master",
-        "--host",
-        "${var.project_name}-${var.environment}-spark-master",
-        "--port",
-        "7077",
-        "--webui-port",
-        "8080"
-    ]   
+    "/opt/spark/bin/spark-class",
+    "org.apache.spark.deploy.master.Master",
+    "--host",
+    "${var.project_name}-${var.environment}-spark-master",
+    "--port",
+    "7077",
+    "--webui-port",
+    "8080"
+  ]
 
   ports {
     internal = 8080
@@ -45,17 +50,22 @@ resource "docker_container" "spark_worker" {
     name = var.network_name
   }
 
+  volumes {
+    host_path = var.jobs_path
+    container_path = "/opt/spark/jobs"
+  }
+
    command = [
-        "/opt/spark/bin/spark-class",
-        "org.apache.spark.deploy.worker.Worker",
-        "spark://${docker_container.spark_master.name}:7077",
-        "--webui-port",
-        "8081",
-        "--memory",
-        "1G",
-        "--cores",
-        "1"
-    ]
+      "/opt/spark/bin/spark-class",
+      "org.apache.spark.deploy.worker.Worker",
+      "spark://${docker_container.spark_master.name}:7077",
+      "--webui-port",
+      "8081",
+      "--memory",
+      "1G",
+      "--cores",
+      "1"
+   ]
 
   ports {
     internal = 8081

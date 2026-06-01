@@ -64,4 +64,6 @@ module "spark" {
   project_name = var.project_name
   environment = var.environment
   network_name = module.network.network_name
+
+  jobs_path = abspath("${path.module}/../jobs")
 }
