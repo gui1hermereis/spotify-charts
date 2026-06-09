@@ -15,12 +15,12 @@ variable "dags_path" {
 }
 
 variable "postgres_user" {
-  type = string
+  type      = string
   sensitive = true
 }
 
 variable "postgres_password" {
-  type = string
+  type      = string
   sensitive = true
 }
 
@@ -41,7 +41,7 @@ variable "airflow_user" {
 }
 
 variable "airflow_password" {
-  type = string
+  type      = string
   sensitive = true
 }
 
@@ -50,6 +50,6 @@ variable "airflow_email" {
 }
 
 variable "airflow_fernet_key" {
-  type = string
+  type      = string
   sensitive = true
 }

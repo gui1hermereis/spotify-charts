@@ -33,3 +33,7 @@ output "airflow_webserver_url" {
 output "spark_master_url" {
   value = module.spark.spark_master_url
 }
+
+output "nifi_url" {
+  value = module.nifi.nifi_url
+}

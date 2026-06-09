@@ -1,5 +1,5 @@
 resource "docker_image" "spark_image" {
-  name = "spark:3.5.5"
+  name         = "spark:3.5.5"
   keep_locally = true
 }
 
@@ -14,7 +14,7 @@ resource "docker_container" "spark_master" {
   }
 
   volumes {
-    host_path = var.jobs_path
+    host_path      = var.jobs_path
     container_path = "/opt/spark/jobs"
   }
 
@@ -51,21 +51,21 @@ resource "docker_container" "spark_worker" {
   }
 
   volumes {
-    host_path = var.jobs_path
+    host_path      = var.jobs_path
     container_path = "/opt/spark/jobs"
   }
 
-   command = [
-      "/opt/spark/bin/spark-class",
-      "org.apache.spark.deploy.worker.Worker",
-      "spark://${docker_container.spark_master.name}:7077",
-      "--webui-port",
-      "8081",
-      "--memory",
-      "1G",
-      "--cores",
-      "1"
-   ]
+  command = [
+    "/opt/spark/bin/spark-class",
+    "org.apache.spark.deploy.worker.Worker",
+    "spark://${docker_container.spark_master.name}:7077",
+    "--webui-port",
+    "8081",
+    "--memory",
+    "1G",
+    "--cores",
+    "1"
+  ]
 
   ports {
     internal = 8081

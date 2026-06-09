@@ -10,13 +10,13 @@ variable "network_name" {
   type = string
 }
 
-variable "postgres_user"{
-  type = string
+variable "postgres_user" {
+  type      = string
   sensitive = true
 }
 
 variable "postgres_password" {
-  type = string
+  type      = string
   sensitive = true
 }
 

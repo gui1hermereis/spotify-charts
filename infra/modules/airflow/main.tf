@@ -3,7 +3,7 @@ resource "docker_volume" "airflow_logs" {
 }
 
 resource "docker_image" "airflow_image" {
-  name = "apache/airflow:2.8.1"
+  name         = "apache/airflow:2.8.1"
   keep_locally = true
 }
 
@@ -24,7 +24,7 @@ resource "docker_container" "airflow_init" {
   must_run = false
 
   network_mode = "bridge"
-  
+
   networks_advanced {
     name = var.network_name
   }
@@ -71,7 +71,7 @@ resource "docker_container" "airflow_webserver" {
   env = local.airflow_env
 
   volumes {
-    host_path = var.dags_path
+    host_path      = var.dags_path
     container_path = "/opt/airflow/dags"
   }
 
@@ -107,7 +107,7 @@ resource "docker_container" "airflow_scheduler" {
   env = local.airflow_env
 
   volumes {
-    host_path = var.dags_path
+    host_path      = var.dags_path
     container_path = "/opt/airflow/dags"
   }
 
